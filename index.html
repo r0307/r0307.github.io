@@ -4,25 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ポートフォリオ | Web開発 & データサイエンス エンジニア</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+    
     <style>
-      body{
-        font-family: "Inter", sans-serif;
-        background-color: #f3f4f6;
-        color: #374151;
-        line-height: 1.6;
-      }
-      .custom-container{
-        max-width: 1400px;
-        margin: 0 auto;
-      }
       .section-title{
+        /* 既存のカスタムCSSを維持 */
         position: relative;
         padding-bottom: 0.5rem;
         margin-bottom: 2rem;
         display: inline-block;
       }
       .section-title::after{
+        /* 既存のカスタムCSSを維持 */
         content: "";
         position: absolute;
         left: 0;
@@ -33,6 +26,7 @@
         border-radius: 9999px;
       }
       .project-image{
+        /* 既存のカスタムCSSを維持 */
         width: 100%;
         height: auto;
         border-radius: 0.5rem;
@@ -40,129 +34,167 @@
       }
     </style>
   </head>
-  <body class="bg-gray-100 text-gray-800">
-    <header class="bg-white shadow-sm py-6">
-      <div class="custom-container mx-auto px-6 flex flex-col sm:flex-row items-center justify-center">
-        <img class="w-20 h-20 rounded-full object-cover mb-4 sm:mb-0 sm:mr-8" src="./cat.png" alt="プロフィール画像">
-        <div class="text-center sm:text-left">
-          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">rdotdev</h1>
-          <p class="text-lg text-gray-600 mt-2">Web開発 & データサイエンス エンジニア</p>
+  <body class="bg-gray-100 text-gray-800"> <header class="header">
+      <div class="custom-container header-content">
+        <img class="profile-image" src="./cat.png" alt="プロフィール画像">
+        <div class="profile-text-area">
+          <h1 class="profile-title">rdotdev</h1>
+          <p class="profile-subtitle">Web開発 & データサイエンス エンジニア</p>
         </div>
       </div>
     </header>
-    <main class="custom-container mx-auto px-6 py-12">
-      <section class="bg-white p-8 rounded-lg shadow-md mb-12">
-        <h2 class="text-2xl font-bold section-title">自己紹介</h2>
-        <div class="prose max-w-none mt-6">
+    <main class="custom-container main-content">
+      <section class="section-card">
+        <h2 class="section-title">自己紹介</h2>
+        <div class="prose-content">
           <p>Web開発とデータサイエンスを専門とするエンジニアです。</p>
           <p>ユーザーにとって使いやすいインターフェースの構築から、Pythonを用いたデータ処理や機械学習モデルの実装まで、幅広いスキルでプロジェクトを成功に導きます。</p>
-          <h3 class="text-xl font-semibold mt-6 mb-2">スキルセット</h3>
-          <ul class="list-disc list-inside space-y-1">
+          <h3 class="skill-list-title">スキルセット</h3>
+          <ul class="skill-list">
             <li>Web開発: HTML、CSS (Tailwind CSS)、JavaScript、Flask</li>
             <li>データサイエンス: Python、Pandas、Numpy、Scikit-learn、TensorFlowなど</li>
             <li>開発ツール: Git、VS Code、Jupyter Notebook</li>
+            <li>デザインツール: Figma</li>
           </ul>
         </div>
       </section>
-      <section class="mb-12">
-        <h2 class="text-2xl font-bold section-title mb-8">実績</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- LACTUS LP -->
-          <div class="bg-white p-8 rounded-lg shadow-md">
-            <h3 class="text-xl font-bold text-gray-900">架空LPの作成</h3>
-            <p class="text-gray-500 text-sm mt-1 mb-4">プロジェクト名: LACTUS LP</p>
-            <a href="https://r0307.github.io/LACTUS-LP/" target="_blank">
-              <img class="project-image" src="./LACTUS_LP.png" alt="架空LPのスクリーンショット">
+      <section class="project-section"> <h2 class="section-title mb-8">フロントエンド</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <!-- LP制作2-->
+            <h3 class="project-title">架空LPの作成2</h3>
+            <p class="project-subtitle">プロジェクト名: Claris-Tone LP</p>
+            <a href="https://r0307.github.io/Claris-Tone_LP/" target="_blank">
+              <img class="project-image" src="./Claris-Tone_LP.png" alt="Claris-Tone_LPのファーストビュー">
             </a>
-            <div class="space-y-4">
+            <div class="project-details">
               <p><strong>概要:</strong></p>
-              <p class="text-gray-700">グラスフェッドチーズ専門ECサイトのブランド力強化とコンバージョン獲得を目的とした、レスポンシブ対応のランディングページです。</p>
+              <p class="project-text">グラスフェッドチーズ専門ECサイトのブランド力強化とコンバージョン獲得を目的とした、レスポンシブ対応のランディングページです。</p>
               <p><strong>担当範囲:</strong></p>
-              <ul class="list-disc list-inside text-gray-700">
+              <ul class="project-list">
+                <li>FVの動画体験設計: 熟成木材の品質感を伝えるため、FVで静止画をズームしながら切り替える動画風スライドショーを実装。コンテンツへの引き込みとブランドイメージの定着を狙いました。</li>
+                <li>ダークモード対応: OSの設定に合わせた自動的なダークモード切替機能で視認性と高級感を両立。あらゆるデバイスでダークモードが適用されるようにJSでのクラス付与を採用しています。</li>
+                <li>レスポンシブデザイン: スマートフォンとデスクトップの両方で最高の体験を提供するため、すべての要素をレスポンシブに対応。</li>
+                <li>表示パフォーマンスの最適化: minify圧縮やwebp化を行い、表示速度を最適化。</li>
+              </ul>
+              <p><strong>技術スタック:</strong></p>
+              <p class="project-text">HTML、CSS、JavaScript、GSAP、Figma</p>
+            </div>
+            <div class="link-container">
+              <div class="button-container">
+                <a href="https://r0307.github.io/Claris-Tone_LP/" class="project-button" target="_blank">LPサイトを見る</a>
+              </div>
+              <div class="button-container">
+                <a href="https://www.figma.com/design/N8N8XR81G5FxDPGFWvIK4r/%E7%84%A1%E9%A1%8C?node-id=0-1&t=qGsgYkB765uokE0K-1" class="project-button" target="_blank">デザインカンプを見る</a>
+              </div>
+              <div class="button-container">
+                <a href="https://github.com/r0307/Claris-Tone_LP" class="project-button" target="_blank">コードを見る</a>
+              </div>
+            </div>
+          </div>
+          <!-- LP制作1-->
+          <div class="project-card">
+            <h3 class="project-title">架空LPの作成1</h3>
+            <p class="project-subtitle">プロジェクト名: LACTUS LP</p>
+            <a href="https://r0307.github.io/LACTUS-LP/" target="_blank">
+              <img class="project-image" src="./LACTUS_LP.png" alt="LACTUS_LPのファーストビュー">
+            </a>
+            <div class="project-details">
+              <p><strong>概要:</strong></p>
+              <p class="project-text">グラスフェッドチーズ専門ECサイトのブランド力強化とコンバージョン獲得を目的とした、レスポンシブ対応のランディングページです。</p>
+              <p><strong>担当範囲:</strong></p>
+              <ul class="project-list">
                 <li>LP構成の企画・設計とCTA導線の最適化</li>
                 <li>HTML/CSSによるUI/UXデザインとレスポンシブ対応</li>
                 <li>JavaScript ES Modulesを用いたインタラクティブ機能の実装</li>
+                <li>表示速度の最適化</li>
               </ul>
               <p><strong>技術スタック:</strong></p>
-              <p class="text-gray-700">HTML、CSS、JavaScript、GSAP</p>
+              <p class="project-text">HTML、CSS、JavaScript、GSAP</p>
             </div>
-            <div class="mt-6 text-center">
-              <a href="https://r0307.github.io/LACTUS-LP/" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors duration-200" target="_blank">LPサイトを見る</a>
+            <div class="link-container">
+              <div class="button-container">
+                <a href="https://r0307.github.io/LACTUS-LP/" class="project-button" target="_blank">LPサイトを見る</a>
+              </div>
+              <div class="button-container">
+                <a href="https://github.com/r0307/LACTUS-LP" class="project-button" target="_blank">コードを見る</a>
+              </div>
             </div>
           </div>
-          <!-- 画像加工アプリ -->
-          <div class="bg-white p-8 rounded-lg shadow-md">
-            <h3 class="text-xl font-bold text-gray-900">画像加工Webアプリケーションの開発</h3>
-            <p class="text-gray-500 text-sm mt-1 mb-4">プロジェクト名: オンライン画像加工ツール</p>
+        </div>
+      </section>
+      <section class="project-section"> <h2 class="section-title mb-8">機械学習</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3 class="project-title">画像加工Webアプリケーションの開発</h3>
+            <p class="project-subtitle">プロジェクト名: オンライン画像加工ツール</p>
             <a href="./image-proc.png" target="_blank">
               <img class="project-image" src="./image-proc.png" alt="画像加工Webアプリケーションのスクリーンショット">
             </a>
-            <div class="space-y-4">
+            <div class="project-details">
               <p><strong>概要:</strong></p>
-              <p class="text-gray-700">画像をアップロードし、モノクロ化、セピア化、ぼかしなどのフィルターを適用できるWebツールです。</p>
+              <p class="project-text">画像をアップロードし、モノクロ化、セピア化、ぼかしなどのフィルターを適用できるWebツールです。</p>
               <p><strong>担当範囲:</strong></p>
-              <ul class="list-disc list-inside text-gray-700">
+              <ul class="project-list">
                 <li>Pythonを用いた画像処理機能 (サーバーサイド) の実装</li>
                 <li>HTML/CSS/JavaScriptによるUI/UXデザインと実装</li>
               </ul>
               <p><strong>技術スタック:</strong></p>
-              <p class="text-gray-700">Pillow、HTML、CSS (Tailwind CSS)、JavaScript</p>
+              <p class="project-text">Pillow、HTML、CSS (Tailwind CSS)、JavaScript</p>
             </div>
-            <div class="mt-6 text-center">
-              <a href="https://github.com/r0307/image-processor" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors duration-200" target="_blank">GitHubでコードを見る</a>
+            <div class="button-container">
+              <a href="https://github.com/r0307/image-processor" class="project-button" target="_blank">GitHubでコードを見る</a>
             </div>
           </div>
-          <!-- 犬猫識別アプリ -->
-          <div class="bg-white p-8 rounded-lg shadow-md">
-            <h3 class="text-xl font-bold text-gray-900">AI技術を活用した画像識別Webアプリの制作 (Flask使用)</h3>
-            <p class="text-gray-500 text-sm mt-1 mb-4">プロジェクト名: 犬猫識別ツール</p>
+          <div class="project-card">
+            <h3 class="project-title">AI技術を活用した画像識別Webアプリの制作 (Flask使用)</h3>
+            <p class="project-subtitle">プロジェクト名: 犬猫識別ツール</p>
             <a href="./dog-cat.png" target="_blank">
               <img class="project-image" src="./dog-cat.png" alt="犬猫識別ツールのスクリーンショット">
             </a>
-            <div class="space-y-4">
+            <div class="project-details">
               <p><strong>概要:</strong></p>
-              <p class="text-gray-700">ユーザーがアップロードした画像から、犬か猫かを自動で判別するWebアプリケーションです。</p>
+              <p class="project-text">ユーザーがアップロードした画像から、犬か猫かを自動で判別するWebアプリケーションです。</p>
               <p><strong>担当範囲:</strong></p>
-              <ul class="list-disc list-inside text-gray-700">
+              <ul class="project-list">
                 <li>機械学習モデルの開発 (テスト精度95%以上)</li>
                 <li>Flaskを用いたバックエンドの構築</li>
                 <li>Webアプリケーションのフロントエンド開発</li>
               </ul>
               <p><strong>技術スタック:</strong></p>
-              <p class="text-gray-700">Pillow、Flask、TensorFlow、HTML、CSS (Tailwind CSS)、JavaScript</p>
+              <p class="project-text">Pillow、Flask、TensorFlow、HTML、CSS (Tailwind CSS)、JavaScript</p>
             </div>
-            <div class="mt-6 text-center">
-              <a href="https://github.com/r0307/dog-cat-classifier" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors duration-200" target="_blank">GitHubでコードを見る</a>
+            <div class="button-container">
+              <a href="https://github.com/r0307/dog-cat-classifier" class="project-button" target="_blank">GitHubでコードを見る</a>
             </div>
           </div>
-          <!-- カリフォルニアダッシュボード -->
-          <div class="bg-white p-8 rounded-lg shadow-md">
-            <h3 class="text-xl font-bold text-gray-900">カリフォルニアの住宅価格予測モデル</h3>
-            <p class="text-gray-500 text-sm mt-1 mb-4">プロジェクト名: データサイエンスプロジェクト</p>
+          <div class="project-card">
+            <h3 class="project-title">カリフォルニアの住宅価格予測モデル</h3>
+            <p class="project-subtitle">プロジェクト名: データサイエンスプロジェクト</p>
             <a href="./house-price.png" target="_blank">
               <img class="project-image" src="./house-price.png" alt="住宅価格予測ダッシュボードのスクリーンショット">
             </a>
-            <div class="space-y-4">
+            <div class="project-details">
               <p><strong>概要:</strong></p>
-              <p class="text-gray-700">カリフォルニア州の住宅データを用いて、価格を予測するモデルを構築しました。</p>
+              <p class="project-text">カリフォルニア州の住宅データを用いて、価格を予測するモデルを構築しました。</p>
               <p><strong>担当範囲:</strong></p>
-              <ul class="list-disc list-inside text-gray-700">
+              <ul class="project-list">
                 <li>データの前処理と分析</li>
                 <li>機械学習モデルの構築と評価 (R2スコア : 0.8649)</li>
                 <li>結果の可視化</li>
               </ul>
               <p><strong>技術スタック:</strong></p>
-              <p class="text-gray-700">Python、Pandas、Scikit-learn、Flask、HTML、CSS (Tailwind CSS)、JavaScript</p>
+              <p class="project-text">Python、Pandas、Scikit-learn、Flask、HTML、CSS (Tailwind CSS)、JavaScript</p>
             </div>
-            <div class="mt-6 text-center">
-              <a href="https://github.com/r0307/house-price-dashboard" class="inline-block bg-gray-800 text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors duration-200" target="_blank">GitHubでコードを見る</a>
+            <div class="button-container">
+              <a href="https://github.com/r0307/house-price-dashboard" class="project-button" target="_blank">GitHubでコードを見る</a>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="bg-gray-800 text-white py-6">
-      <div class="container mx-auto px-6 text-center text-sm">
+    <footer class="footer">
+      <div class="custom-container footer-content">
         <p>&copy; 2025 rdotdev. All Rights Reserved.</p>
       </div>
     </footer>

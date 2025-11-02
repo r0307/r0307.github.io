@@ -1,0 +1,229 @@
+/* style.css (新しく作成するファイル) */
+
+/* 基本設定 */
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f3f4f6; /* bg-gray-100 */
+    color: #374151; /* text-gray-800 */
+    line-height: 1.6;
+}
+
+/* カスタムコンテナ */
+.custom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+}
+
+/* ヘッダー */
+.header {
+    background-color: #ffffff; /* bg-white */
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-sm */
+    padding-top: 1.5rem; /* py-6 */
+    padding-bottom: 1.5rem; /* py-6 */
+}
+.header-content {
+    display: flex;
+    flex-direction: column; /* flex-col */
+    align-items: center; /* items-center */
+    justify-content: center; /* justify-center */
+}
+@media (min-width: 640px) { /* sm: */
+    .header-content {
+        flex-direction: row; /* sm:flex-row */
+        justify-content: flex-start; /* sm:justify-start - レイアウト変更により中央揃えを維持 */
+    }
+}
+.profile-image {
+    width: 5rem; /* w-20 */
+    height: 5rem; /* h-20 */
+    border-radius: 9999px; /* rounded-full */
+    object-fit: cover; /* object-cover */
+    margin-bottom: 1rem; /* mb-4 */
+}
+@media (min-width: 640px) { /* sm: */
+    .profile-image {
+        margin-bottom: 0; /* sm:mb-0 */
+        margin-right: 2rem; /* sm:mr-8 */
+    }
+}
+.profile-text-area {
+    text-align: center; /* text-center */
+}
+@media (min-width: 640px) { /* sm: */
+    .profile-text-area {
+        text-align: left; /* sm:text-left */
+    }
+}
+.profile-title {
+    font-size: 1.875rem; /* text-3xl */
+    line-height: 2.25rem;
+    font-weight: 700; /* font-bold */
+    color: #1f2937; /* text-gray-900 */
+}
+@media (min-width: 640px) { /* sm: */
+    .profile-title {
+        font-size: 2.25rem; /* sm:text-4xl */
+        line-height: 2.5rem;
+    }
+}
+.profile-subtitle {
+    font-size: 1.125rem; /* text-lg */
+    line-height: 1.75rem;
+    color: #4b5563; /* text-gray-600 */
+    margin-top: 0.5rem; /* mt-2 */
+}
+
+/* メインコンテンツ */
+.main-content {
+    padding-top: 3rem; /* py-12 */
+    padding-bottom: 3rem; /* py-12 */
+}
+
+/* セクション共通 */
+.section-card {
+    background-color: #ffffff; /* bg-white */
+    padding: 2rem; /* p-8 */
+    border-radius: 0.5rem; /* rounded-lg */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+    margin-bottom: 3rem; /* mb-12 */
+}
+.section-title{
+    /* 既存のカスタムCSSを維持 */
+    position: relative;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    display: inline-block;
+    font-size: 1.5rem; /* text-2xl */
+    line-height: 2rem;
+    font-weight: 700; /* font-bold */
+}
+.section-title::after{
+    /* 既存のカスタムCSSを維持 */
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50%;
+    height: 3px;
+    background-color: #4a5568;
+    border-radius: 9999px;
+}
+
+/* 自己紹介セクション */
+.prose-content {
+    max-width: none; /* max-w-none */
+    margin-top: 1.5rem; /* mt-6 */
+}
+.skill-list-title {
+    font-size: 1.25rem; /* text-xl */
+    line-height: 1.75rem;
+    font-weight: 600; /* font-semibold */
+    margin-top: 1.5rem; /* mt-6 */
+    margin-bottom: 0.5rem; /* mb-2 */
+}
+.skill-list {
+    list-style-type: disc; /* list-disc */
+    padding-left: 1.5rem; /* list-inside の代わり */
+    margin-top: 0;
+}
+.skill-list li {
+    margin-bottom: 0.25rem; /* space-y-1 の代わり */
+}
+
+/* 実績セクション */
+.project-section{
+  margin-bottom: 96px;
+}
+.projects-grid {
+    display: grid;
+    gap: 2rem; /* gap-8 */
+}
+@media (min-width: 768px) { /* md: */
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* md:grid-cols-2 */
+    }
+}
+.project-card {
+    background-color: #ffffff; /* bg-white */
+    padding: 2rem; /* p-8 */
+    border-radius: 0.5rem; /* rounded-lg */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+.project-title {
+    font-size: 1.25rem; /* text-xl */
+    line-height: 1.75rem;
+    font-weight: 700; /* font-bold */
+    color: #1f2937; /* text-gray-900 */
+}
+.project-subtitle {
+    color: #6b7280; /* text-gray-500 */
+    font-size: 0.875rem; /* text-sm */
+    line-height: 1.25rem;
+    margin-top: 0.25rem; /* mt-1 */
+    margin-bottom: 1rem; /* mb-4 */
+}
+.project-image{
+    /* 既存のカスタムCSSを維持 */
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+.project-details {
+    margin-top: 1rem;
+}
+.project-details p {
+    margin-bottom: 1rem; /* space-y-4 の代わり */
+}
+.project-details strong {
+    font-weight: 700; /* strongタグのスタイル調整 */
+}
+.project-text {
+    color: #374151; /* text-gray-700 */
+}
+.project-list {
+    list-style-type: disc; /* list-disc */
+    padding-left: 1.5rem; /* list-inside の代わり */
+    color: #374151; /* text-gray-700 */
+}
+
+/* ボタン */
+.link-container{
+  display: flex;
+  justify-content:center;
+  gap: 32px;
+}
+.button-container {
+    margin-top: 1.5rem; /* mt-6 */
+    text-align: center; /* text-center */
+}
+.project-button {
+    display: inline-block; /* inline-block */
+    background-color: #1f2937; /* bg-gray-800 */
+    color: #ffffff; /* text-white */
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+    padding-top: 0.75rem; /* py-3 */
+    padding-bottom: 0.75rem; /* py-3 */
+    border-radius: 0.375rem; /* rounded-md */
+    transition-property: background-color; /* transition-colors */
+    transition-duration: 200ms; /* duration-200 */
+    text-decoration: none; /* リンクの下線を削除 */
+}
+.project-button:hover {
+    background-color: #374151; /* hover:bg-gray-700 */
+}
+
+/* フッター */
+.footer {
+    background-color: #1f2937; /* bg-gray-800 */
+    color: #ffffff; /* text-white */
+    padding-top: 1.5rem; /* py-6 */
+    padding-bottom: 1.5rem; /* py-6 */
+}
+.footer-content {
+    text-align: center; /* text-center */
+    font-size: 0.875rem; /* text-sm */
+}
